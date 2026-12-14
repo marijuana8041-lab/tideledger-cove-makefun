@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tideledger Cove — a fishing day, kept in ink</title>
+<meta name="description" content="Cast into three spots across a changing day, read the nibble, fight the tension, and fill the tide ledger.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Tideledger Cove</h1>
+        <p id="dayline">Day 1 · Dawn · Calm water</p>
+      </div>
+    </div>
+    <div class="stats" role="status" aria-label="Day statistics">
+      <div class="stat"><span>Coins</span><strong id="stat-coins">30</strong></div>
+      <div class="stat"><span>Caught</span><strong id="stat-caught">0</strong></div>
+      <div class="stat"><span>Creel value</span><strong id="stat-creel">0</strong></div>
+      <div class="stat"><span>Best day</span><strong id="stat-best">0</strong></div>
+      <div class="stat goal"><span>Goal: Cove Master</span><strong id="stat-goal">30 / 500</strong></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="btn-help" type="button" title="How to play (H)">How to play</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="pond-wrap" aria-label="Fishing pond">
+      <canvas id="pond" width="920" height="600"></canvas>
+      <div id="banner" class="hidden" role="alert"></div>
+      <div id="catch-card" class="hidden"></div>
+      <div id="controls">
+        <div id="spots" role="group" aria-label="Fishing spot">
+          <button type="button" data-spot="0" class="spot active">1 · Reed Shallows</button>
+          <button type="button" data-spot="1" class="spot">2 · Stone Arch</button>
+          <button type="button" data-spot="2" class="spot">3 · Moonpool Deep</button>
+        </div>
+        <button id="btn-action" type="button">Hold to charge cast</button>
+        <p id="hint">Hold <kbd>Space</kbd> or the button, release to cast. Aim with the mouse.</p>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <nav id="tabs" role="tablist" aria-label="Ledger panels">
+        <button type="button" data-tab="log" class="tab active" role="tab">Catch log</button>
+        <button type="button" data-tab="shop" class="tab" role="tab">Tackle shop</button>
+        <button type="button" data-tab="journal" class="tab" role="tab">Journal</button>
+      </nav>
+      <section id="tab-log" class="tabpage"></section>
+      <section id="tab-shop" class="tabpage hidden"></section>
+      <section id="tab-journal" class="tabpage hidden"></section>
+      <footer id="ledger-foot"></footer>
+    </aside>
+  </main>
+</div>
+
+<div id="help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="modal-card">
+    <h2 id="help-title">How to fish the cove</h2>
+    <ol>
+      <li><strong>Pick a spot</strong> (keys 1–3). Shallows are safe, the Arch hides mid-weight fish, the Moonpool is deep, rare and strong.</li>
+      <li><strong>Cast:</strong> hold Space / mouse / the big button to charge, release to throw. A longer cast reaches deeper water and better fish.</li>
+      <li><strong>Read the nibble:</strong> small dips are a fish tasting the bait. When the bobber plunges and the ring flashes, tap Space fast — early is PERFECT.</li>
+      <li><strong>Fight:</strong> hold to reel, release to ease. Keep tension in the green. When the fish surges (it flashes and the line sings), let go or the line strains and snaps. Too slack for too long and it shakes free.</li>
+      <li><strong>Sell and upgrade:</strong> catches land in your creel. Sell them in the shop, then buy a longer rod, stronger line, a luckier lure or glow bait.</li>
+      <li>The light changes with every cast — dawn, noon, dusk and night each bring different fish. Twelve casts make a day. Reach 500 coins to become Cove Master.</li>
+    </ol>
+    <p>Keys: <kbd>Space</kbd> cast / hook / reel · <kbd>1–3</kbd> spot · <kbd>L</kbd> log · <kbd>B</kbd> shop · <kbd>J</kbd> journal · <kbd>M</kbd> sound · <kbd>H</kbd> help</p>
+    <button id="btn-close-help" type="button">Back to the water</button>
+  </div>
+</div>
+
+<div id="dayend" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dayend-title">
+  <div class="modal-card">
+    <h2 id="dayend-title">The day is kept</h2>
+    <div id="dayend-body"></div>
+    <button id="btn-next-day" type="button">Start the next day</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
